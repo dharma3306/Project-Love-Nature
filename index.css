@@ -337,9 +337,9 @@ cursor: pointer;
 {
     
      color: #526840;
-     font-family: 'Forum', display;
+     font-family: 'Forum';
      background-color:#f8bf04;
-     border-radius:2px;
+     border-radius:0px;
        padding:18px 40px 18px 40px;
        margin:60px;
     
@@ -390,20 +390,26 @@ cursor: pointer;
 
 
                                                              /* for responsiveness */
-
+/* ===== DESKTOP DEFAULT ===== */
 #menu-toggle {
-    display: none;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hamburger {
-    display: none;
-    font-size: 26px;
-    color: #fff;
-    cursor: pointer;
-} 
+  display: none;
+  font-size: 26px;
+  color: #fff;
+  cursor: pointer;
+}
 
+.menu {
+  display: flex;
+}
+
+/* ===== MOBILE (≤ 320px) ===== */
 @media (max-width: 320px) {
-
 
   .navbar {
     position: absolute;
@@ -415,10 +421,13 @@ cursor: pointer;
     margin: 0;
   }
 
+  /* show hamburger */
   .hamburger {
     display: block;
+    margin-left: auto;
   }
 
+  /* hide desktop menu */
   .menu {
     display: none;
     position: absolute;
@@ -430,11 +439,12 @@ cursor: pointer;
     align-items: center;
   }
 
+  /* dropdown open */
   #menu-toggle:checked + .hamburger + .menu {
     display: flex;
   }
 
-
+  /* hero */
   .hero {
     height: 100vh;
   }
@@ -443,12 +453,13 @@ cursor: pointer;
   .hero h1 { font-size: 48px; }
   .hero p  { font-size: 14px; }
 
+  /* services */
   .services {
     grid-template-columns: 1fr;
     padding: 20px;
   }
 
-
+  /* about */
   .about-class {
     flex-direction: column;
     padding: 40px 15px;
@@ -460,7 +471,7 @@ cursor: pointer;
     height: auto;
   }
 
-
+  /* questions */
   .bg-pic {
     height: auto;
     min-height: 100vh;
@@ -479,7 +490,7 @@ cursor: pointer;
     line-height: 22px;
   }
 
-
+  /* footer */
   .menu1 {
     flex-direction: column;
     align-items: center;
@@ -488,7 +499,6 @@ cursor: pointer;
 
   .nav-left {
     display: flex;
-    flex-wrap: nowrap;
     gap: 10px;
   }
 
